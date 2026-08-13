@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> - معلومات الاستلام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #2b1145;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #b0a0c0;
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: right;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #b0a0c0;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: none;
+            border: none;
+            border-bottom: 1px solid #665577;
+            color: #ffffff;
+            font-size: 16px;
+            text-align: right;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-bottom-color: #00bfa5;
+        }
+
+        /* تنسيق خاص بحقل الهاتف ومفتاح البحرين */
+        .phone-wrapper {
+            display: flex;
+            flex-direction: row-reverse; /* لضمان بقاء رمز الدولة على اليسار والحقل على اليمين */
+            align-items: center;
+            border-bottom: 1px solid #665577;
+        }
+
+        .phone-wrapper input {
+            border-bottom: none;
+            padding: 12px 10px;
+        }
+
+        .country-code {
+            padding: 12px 0;
+            color: #00bfa5;
+            font-weight: bold;
+            font-size: 16px;
+            direction: ltr;
+        }
+
+        .phone-wrapper input:focus {
+            outline: none;
+        }
+
+        .phone-container:focus-within {
+            border-bottom-color: #00bfa5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #00bfa5;
+            border: none;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">بيانات التسليم</div>
+    <div class="subtitle">يرجى إدخال معلوماتك بدقة لتأكيد الطلب</div>
+
+    <form id="deliveryForm">
+        <!-- حقل الاسم -->
+        <div class="input-group">
+            <label for="fullName">الاسم الكامل</label>
+            <input type="text" id="fullName" placeholder="أدخل اسمك الثلاثي" required>
+        </div>
+
+        <!-- حقل رقم هاتف البحرين -->
+        <div class="input-group phone-container">
+            <label for="phoneNumber">رقم الهاتف (البحرين)</label>
+            <div class="phone-wrapper">
+                <input type="tel" id="phoneNumber" placeholder="3xxxxxxx" maxlength="8" pattern="[369][0-9]{7}" inputmode="numeric" required>
+                <span class="country-code">+973</span>
+            </div>
+        </div>
+
+        <!-- حقل عنوان الاستلام -->
+        <div class="input-group">
+            <label for="address">عنوان الاستلام</label>
+            <textarea id="address" rows="3" placeholder="المنطقة، المجمع، الشارع، المبنى..." required></textarea>
+        </div>
+
+        <!-- زر الانتقال -->
+        <button type="submit" class="submit-btn">متابعة</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // منع الصفحة من إعادة التحميل الافتراضية
+
+        // هنا تضع اسم الصفحة التي تريد الانتقال إليها بدلاً من 'ondex.html'
+        const nextPageUrl = 'ondex.html'; 
+        
+        window.location.href = nextPageUrl;
+    });
+</script>
+
+</body>
+</html>
